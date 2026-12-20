@@ -5,22 +5,18 @@ import { createTrail } from './scene/trail';
 import { createPlants } from './scene/plants';
 import { createGirl } from './scene/girl';
 import { createSchoolGrounds, createSignposts, createStoryTree } from './scene/landmarks';
+import { loadModelLibrary } from './assets/models';
 import { scatterAlongTrail } from './world/scatter';
 import { cameraPose, distanceAt, walkerPose } from './walk/journey';
 import { followScroll } from './walk/scroll';
 import { mountCards } from './ui/cards';
 
 const stage = createStage(document.body);
-const girl = createGirl();
-stage.scene.add(createTerrain(), createTrail(), createPlants(scatterAlongTrail()), girl.model);
-
-/** Signs are drawn with web fonts, so they wait for the fonts to arrive. */
-void waitForFonts().then(() => {
-  stage.scene.add(createSignposts(), createStoryTree(), createSchoolGrounds());
-});
-
 const cards = mountCards(document.body);
 const scroll = followScroll(document.getElementById('scroll-track') ?? document.body);
+const girl = createGirl();
+stage.scene.add(createTerrain(), createTrail(), girl.model);
+void furnishMountain();
 
 stage.onFrame(() => {
   const distance = distanceAt(scroll.current());
@@ -36,6 +32,17 @@ stage.onFrame(() => {
 
   cards.showFor(distance);
 });
+
+/** Models and the fonts the signs are drawn in arrive over the network, so they come in after. */
+async function furnishMountain(): Promise<void> {
+  const [library] = await Promise.all([loadModelLibrary(), waitForFonts()]);
+  stage.scene.add(
+    createPlants(scatterAlongTrail(), library),
+    createSignposts(),
+    createStoryTree(library),
+    createSchoolGrounds(),
+  );
+}
 
 async function waitForFonts(): Promise<void> {
   await Promise.allSettled([

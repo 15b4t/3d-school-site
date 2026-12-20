@@ -3,7 +3,7 @@ import { besideTrail, directionOnTrail } from '../world/trail';
 import { stops } from '../world/stops';
 import type { Fact } from '../content';
 import { labelTexture } from './labels';
-import { buildRoundTree } from './plants';
+import type { ModelLibrary } from '../assets/models';
 import { buildGate, buildSchoolBuilding } from './school';
 import { buildPhotoLine } from './photoLine';
 import { cssColor, palette } from '../palette';
@@ -21,17 +21,16 @@ export function createSignposts(): THREE.Group {
   return signposts;
 }
 
-export function createStoryTree(): THREE.Group {
+export function createStoryTree(library: ModelLibrary): THREE.Group {
   const storyTree = new THREE.Group();
-  const tree = buildRoundTree();
-  tree.scale.setScalar(2.2);
+  const tree = library.copyAtHeight('tree-oak', 11);
   const page = new THREE.Mesh(
     new THREE.PlaneGeometry(0.9, 0.7),
     new THREE.MeshLambertMaterial({
       map: labelTexture(['Our story'], { background: cssColor(palette.paper), height: 200 }),
     }),
   );
-  page.position.set(0, 1.6, 0.4);
+  page.position.set(0, 1.6, 0.75);
   page.rotation.z = -0.05;
   storyTree.add(tree, page);
   standBesideTrail(storyTree, stops.storyTree.distance, stops.storyTree.offset);

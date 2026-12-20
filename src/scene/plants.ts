@@ -1,74 +1,44 @@
 import * as THREE from 'three';
+import type { ModelLibrary, ModelName } from '../assets/models';
 import type { Placement, PlantKind } from '../world/scatter';
-import { palette } from '../palette';
 
-const flat = (color: number): THREE.Material =>
-  new THREE.MeshLambertMaterial({ color, flatShading: true });
+interface Look {
+  models: ModelName[];
+  /** Shortest and tallest, in metres. */
+  heights: [number, number];
+}
 
-const materials = {
-  trunk: flat(palette.trunk),
-  pine: flat(palette.pine),
-  leaves: flat(palette.leaves),
-  rock: flat(palette.rock),
+const looks: Record<PlantKind, Look> = {
+  broadleaf: {
+    models: ['tree-default', 'tree-oak', 'tree-fat', 'tree-detailed'],
+    heights: [4.5, 7],
+  },
+  pine: { models: ['tree-pine-tall', 'tree-pine-round'], heights: [5, 8] },
+  palm: { models: ['tree-palm-tall', 'tree-palm-bend'], heights: [5, 7.5] },
+  bamboo: { models: ['bamboo'], heights: [3.5, 5.5] },
+  bush: { models: ['bush-small', 'bush-large', 'bush-detailed'], heights: [0.6, 1.1] },
+  grass: { models: ['grass', 'grass-large'], heights: [0.35, 0.6] },
+  flower: { models: ['flower-red', 'flower-yellow', 'flower-purple'], heights: [0.3, 0.45] },
+  rock: { models: ['rock-small', 'rock-large', 'rock-flat'], heights: [0.25, 0.7] },
 };
 
-/** Shared shapes: every tree reuses the same few geometries. */
-const shapes = {
-  roundTrunk: new THREE.CylinderGeometry(0.15, 0.22, 1.6, 6),
-  roundTop: new THREE.IcosahedronGeometry(1.2, 0),
-  pineTrunk: new THREE.CylinderGeometry(0.12, 0.18, 1, 6),
-  pineTop: new THREE.ConeGeometry(1, 2.8, 7),
-  bush: new THREE.IcosahedronGeometry(0.6, 0),
-  rock: new THREE.DodecahedronGeometry(0.45, 0),
-};
-
-const builders: Record<PlantKind, () => THREE.Object3D> = {
-  pine: buildPine,
-  round: buildRoundTree,
-  bush: buildBush,
-  rock: buildRock,
-};
-
-export function createPlants(placements: Placement[]): THREE.Group {
+export function createPlants(placements: Placement[], library: ModelLibrary): THREE.Group {
   const plants = new THREE.Group();
-  for (const { kind, spot, size, turn } of placements) {
-    const plant = builders[kind]();
-    plant.position.copy(spot);
-    plant.scale.setScalar(size);
-    plant.rotation.y = turn * Math.PI * 2;
-    plants.add(plant);
+  for (const placement of placements) {
+    plants.add(buildPlant(placement, library));
   }
   return plants;
 }
 
-export function buildRoundTree(): THREE.Object3D {
-  const tree = new THREE.Group();
-  tree.add(placed(shapes.roundTrunk, materials.trunk, 0.8));
-  tree.add(placed(shapes.roundTop, materials.leaves, 2.3));
-  return tree;
-}
-
-function buildPine(): THREE.Object3D {
-  const tree = new THREE.Group();
-  tree.add(placed(shapes.pineTrunk, materials.trunk, 0.5));
-  tree.add(placed(shapes.pineTop, materials.pine, 2.3));
-  return tree;
-}
-
-function buildBush(): THREE.Object3D {
-  return placed(shapes.bush, materials.leaves, 0.3);
-}
-
-function buildRock(): THREE.Object3D {
-  return placed(shapes.rock, materials.rock, 0.15);
-}
-
-function placed(
-  geometry: THREE.BufferGeometry,
-  material: THREE.Material,
-  height: number,
-): THREE.Mesh {
-  const mesh = new THREE.Mesh(geometry, material);
-  mesh.position.y = height;
-  return mesh;
+function buildPlant(
+  { kind, spot, variety, turn }: Placement,
+  library: ModelLibrary,
+): THREE.Object3D {
+  const { models, heights } = looks[kind];
+  const model = models[Math.floor(variety * models.length)] ?? 'bush-small';
+  const height = THREE.MathUtils.lerp(heights[0], heights[1], variety);
+  const plant = library.copyAtHeight(model, height);
+  plant.position.copy(spot);
+  plant.rotation.y = turn;
+  return plant;
 }
