@@ -4,6 +4,7 @@ import { createTerrain } from './scene/terrain';
 import { createTrail } from './scene/trail';
 import { createPlants } from './scene/plants';
 import { createGirl } from './scene/girl';
+import { createSignposts } from './scene/landmarks';
 import { scatterAlongTrail } from './world/scatter';
 import { cameraPose, distanceAt, walkerPose } from './walk/journey';
 import { followScroll } from './walk/scroll';
@@ -11,6 +12,11 @@ import { followScroll } from './walk/scroll';
 const stage = createStage(document.body);
 const girl = createGirl();
 stage.scene.add(createTerrain(), createTrail(), createPlants(scatterAlongTrail()), girl.model);
+
+/** Signs are drawn with web fonts, so they wait for the fonts to arrive. */
+void waitForFonts().then(() => {
+  stage.scene.add(createSignposts());
+});
 
 const scroll = followScroll(document.getElementById('scroll-track') ?? document.body);
 
@@ -26,3 +32,10 @@ stage.onFrame(() => {
   stage.camera.position.copy(view.position);
   stage.camera.lookAt(view.target);
 });
+
+async function waitForFonts(): Promise<void> {
+  await Promise.allSettled([
+    document.fonts.load("700 40px 'Atma'"),
+    document.fonts.load("600 40px 'Hind Siliguri'"),
+  ]);
+}
