@@ -6,6 +6,7 @@ import { labelTexture } from './labels';
 import type { ModelLibrary } from '../assets/models';
 import { buildGate, buildSchoolBuilding } from './school';
 import { buildPhotoLine } from './photoLine';
+import { buildGateFence, buildPlanters } from './courtyard';
 import { cssColor, palette } from '../palette';
 
 const material = (color: number): THREE.Material =>
@@ -45,7 +46,7 @@ export function createSchoolGrounds(library: ModelLibrary): THREE.Group {
   standBesideTrail(building, stops.school.distance);
   const photoLine = buildPhotoLine();
   standBesideTrail(photoLine, stops.photoLine.distance);
-  grounds.add(gate, building, photoLine);
+  grounds.add(gate, building, photoLine, buildGateFence(library), buildPlanters(library));
   return grounds;
 }
 
