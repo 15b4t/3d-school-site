@@ -24,9 +24,9 @@ Built by `npm run models` from the packs in `assets-raw/`.
 | flower-red.glb      | Kenney, Nature Kit (flower_redA)                                                    | CC0     |
 | flower-yellow.glb   | Kenney, Nature Kit (flower_yellowA)                                                 | CC0     |
 | flower-purple.glb   | Kenney, Nature Kit (flower_purpleA)                                                 | CC0     |
-| rock-small.glb      | Kenney, Nature Kit (rock_smallA)                                                    | CC0     |
-| rock-flat.glb       | Kenney, Nature Kit (rock_smallFlatA)                                                | CC0     |
-| rock-large.glb      | Kenney, Nature Kit (rock_largeA)                                                    | CC0     |
+| rock-small.glb      | Kenney, Nature Kit (stone_smallA)                                                   | CC0     |
+| rock-flat.glb       | Kenney, Nature Kit (stone_smallFlatA)                                               | CC0     |
+| rock-large.glb      | Kenney, Nature Kit (stone_largeA)                                                   | CC0     |
 | stump.glb           | Kenney, Nature Kit (stump_round)                                                    | CC0     |
 | log.glb             | Kenney, Nature Kit (log)                                                            | CC0     |
 | fence-simple.glb    | Kenney, Nature Kit (fence_simple)                                                   | CC0     |
