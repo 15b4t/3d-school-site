@@ -1,0 +1,56 @@
+@import '@fontsource/atma/600.css';
+@import '@fontsource/atma/700.css';
+@import '@fontsource/baloo-da-2/400.css';
+@import '@fontsource/baloo-da-2/600.css';
+@import '@fontsource/galada/400.css';
+
+/* A printed book looks the same by day or night, so one palette serves both themes. */
+:root {
+  color-scheme: light;
+  --desk: #d9cfbd;
+  --paper: #fbfaf3;
+  --ink: #1f1f1f;
+  --soft-ink: #3d3d3d;
+  --muted: #5b6472;
+  --brown: #8a5a2b;
+  --blue: #2f5fb3;
+  --red: #e5484d;
+  --yellow: #ffe680;
+  --lavender: #d9cdf5;
+  --mint: #c8ecd9;
+  --sky: #cde6f7;
+  --peach: #ffd2c2;
+  --tape: rgb(255 224 110 / 75%);
+  --empty-photo: #e6ece4;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: radial-gradient(circle at 50% 40%, #e3dac9, var(--desk) 70%);
+  color: var(--ink);
+  font-family: 'Baloo Da 2', system-ui, sans-serif;
+}
+
+p,
+h1,
+h2,
+figure,
+blockquote,
+ol {
+  margin: 0;
+}
+
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+}
