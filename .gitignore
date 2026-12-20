@@ -1,5 +1,4 @@
 node_modules/
 dist/
-assets-raw/
 *.local
 .DS_Store
