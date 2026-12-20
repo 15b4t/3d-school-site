@@ -51,7 +51,9 @@ export function loadGltf(name: string): Promise<GLTF> {
 
 export async function loadModelLibrary(): Promise<ModelLibrary> {
   const loaded = await Promise.all(SCENERY_MODELS.map(loadGltf));
-  const templates = new Map(SCENERY_MODELS.map((name, index) => [name, loaded[index]?.scene]));
+  const templates = new Map(
+    SCENERY_MODELS.map((name, index) => [name, loaded[index] && matte(loaded[index].scene)]),
+  );
   const heights = new Map([...templates].map(([name, scene]) => [name, heightOf(scene)]));
 
   const copy = (name: ModelName): THREE.Object3D => {
@@ -69,6 +71,17 @@ export async function loadModelLibrary(): Promise<ModelLibrary> {
   };
 
   return { copy, copyAtHeight };
+}
+
+/** The packs export shiny metal by default; matte paint matches the hand-made pieces. */
+function matte(scene: THREE.Group): THREE.Group {
+  scene.traverse((part) => {
+    if (part instanceof THREE.Mesh && part.material instanceof THREE.MeshStandardMaterial) {
+      const { color, map } = part.material;
+      part.material = new THREE.MeshLambertMaterial({ color, map, flatShading: true });
+    }
+  });
+  return scene;
 }
 
 function heightOf(object: THREE.Object3D | undefined): number {
