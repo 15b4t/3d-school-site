@@ -5,6 +5,7 @@ import type { Fact } from '../content';
 import { labelTexture } from './labels';
 import { buildRoundTree } from './plants';
 import { buildGate, buildSchoolBuilding } from './school';
+import { buildPhotoLine } from './photoLine';
 import { cssColor, palette } from '../palette';
 
 const material = (color: number): THREE.Material =>
@@ -43,7 +44,9 @@ export function createSchoolGrounds(): THREE.Group {
   standBesideTrail(gate, stops.gate.distance);
   const building = buildSchoolBuilding();
   standBesideTrail(building, stops.school.distance);
-  grounds.add(gate, building);
+  const photoLine = buildPhotoLine();
+  standBesideTrail(photoLine, stops.photoLine.distance);
+  grounds.add(gate, building, photoLine);
   return grounds;
 }
 
