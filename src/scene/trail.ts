@@ -4,7 +4,7 @@ import { WORLD_END_DISTANCE } from '../world/mountain';
 import { palette } from '../palette';
 
 const HALF_WIDTH = 0.8;
-const LIFT = 0.06;
+const LIFT = 0.12;
 
 export function createTrail(): THREE.Mesh {
   const vertices: number[] = [];
@@ -27,7 +27,7 @@ function stripIndices(rows: number): number[] {
   const indices: number[] = [];
   for (let row = 0; row < rows - 1; row++) {
     const left = row * 2;
-    indices.push(left, left + 2, left + 1, left + 1, left + 2, left + 3);
+    indices.push(left, left + 1, left + 2, left + 1, left + 3, left + 2);
   }
   return indices;
 }
