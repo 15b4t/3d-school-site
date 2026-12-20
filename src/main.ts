@@ -14,17 +14,18 @@ import { mountCards } from './ui/cards';
 const stage = createStage(document.body);
 const cards = mountCards(document.body);
 const scroll = followScroll(document.getElementById('scroll-track') ?? document.body);
-const girl = createGirl();
-stage.scene.add(createTerrain(), createTrail(), girl.model);
+stage.scene.add(createTerrain(), createTrail());
 void furnishMountain();
+const girl = await createGirl();
+stage.scene.add(girl.model);
 
-stage.onFrame(() => {
+stage.onFrame((seconds) => {
   const distance = distanceAt(scroll.current());
 
   const walker = walkerPose(distance);
   girl.model.position.copy(walker.position);
   girl.model.rotation.y = walker.heading;
-  girl.walk(distance);
+  girl.update(distance, seconds);
 
   const view = cameraPose(distance);
   stage.camera.position.copy(view.position);
