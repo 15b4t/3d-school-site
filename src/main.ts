@@ -4,7 +4,7 @@ import { createTerrain } from './scene/terrain';
 import { createTrail } from './scene/trail';
 import { createPlants } from './scene/plants';
 import { createGirl } from './scene/girl';
-import { createSignposts } from './scene/landmarks';
+import { createSchoolGrounds, createSignposts, createStoryTree } from './scene/landmarks';
 import { scatterAlongTrail } from './world/scatter';
 import { cameraPose, distanceAt, walkerPose } from './walk/journey';
 import { followScroll } from './walk/scroll';
@@ -15,7 +15,7 @@ stage.scene.add(createTerrain(), createTrail(), createPlants(scatterAlongTrail()
 
 /** Signs are drawn with web fonts, so they wait for the fonts to arrive. */
 void waitForFonts().then(() => {
-  stage.scene.add(createSignposts());
+  stage.scene.add(createSignposts(), createStoryTree(), createSchoolGrounds());
 });
 
 const scroll = followScroll(document.getElementById('scroll-track') ?? document.body);

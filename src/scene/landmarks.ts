@@ -3,7 +3,9 @@ import { besideTrail, directionOnTrail } from '../world/trail';
 import { stops } from '../world/stops';
 import type { Fact } from '../content';
 import { labelTexture } from './labels';
-import { palette } from '../palette';
+import { buildRoundTree } from './plants';
+import { buildGate, buildSchoolBuilding } from './school';
+import { cssColor, palette } from '../palette';
 
 const material = (color: number): THREE.Material =>
   new THREE.MeshLambertMaterial({ color, flatShading: true });
@@ -16,6 +18,33 @@ export function createSignposts(): THREE.Group {
     signposts.add(signpost);
   }
   return signposts;
+}
+
+export function createStoryTree(): THREE.Group {
+  const storyTree = new THREE.Group();
+  const tree = buildRoundTree();
+  tree.scale.setScalar(2.2);
+  const page = new THREE.Mesh(
+    new THREE.PlaneGeometry(0.9, 0.7),
+    new THREE.MeshLambertMaterial({
+      map: labelTexture(['Our story'], { background: cssColor(palette.paper), height: 200 }),
+    }),
+  );
+  page.position.set(0, 1.6, 0.4);
+  page.rotation.z = -0.05;
+  storyTree.add(tree, page);
+  standBesideTrail(storyTree, stops.storyTree.distance, stops.storyTree.offset);
+  return storyTree;
+}
+
+export function createSchoolGrounds(): THREE.Group {
+  const grounds = new THREE.Group();
+  const gate = buildGate();
+  standBesideTrail(gate, stops.gate.distance);
+  const building = buildSchoolBuilding();
+  standBesideTrail(building, stops.school.distance);
+  grounds.add(gate, building);
+  return grounds;
 }
 
 /** Puts a landmark on the ground beside the trail, turned to face anyone walking up. */
