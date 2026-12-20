@@ -4,7 +4,8 @@ import { palette } from '../palette';
 export interface Stage {
   scene: THREE.Scene;
   camera: THREE.PerspectiveCamera;
-  onFrame: (draw: () => void) => void;
+  /** Runs `draw` every frame with the seconds since the last one. */
+  onFrame: (draw: (seconds: number) => void) => void;
 }
 
 export function createStage(container: HTMLElement): Stage {
@@ -23,9 +24,11 @@ export function createStage(container: HTMLElement): Stage {
     fitToWindow(renderer, camera);
   });
 
-  const onFrame = (draw: () => void): void => {
+  const timer = new THREE.Timer();
+  const onFrame = (draw: (seconds: number) => void): void => {
     renderer.setAnimationLoop(() => {
-      draw();
+      timer.update();
+      draw(timer.getDelta());
       renderer.render(scene, camera);
     });
   };
