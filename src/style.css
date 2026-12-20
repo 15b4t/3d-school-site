@@ -5,6 +5,10 @@ body {
   font-family: 'Hind Siliguri', system-ui, sans-serif;
 }
 
+#scroll-track {
+  height: 1200vh;
+}
+
 canvas {
   position: fixed;
   inset: 0;
