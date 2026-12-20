@@ -10,6 +10,7 @@ Stack: Vite, TypeScript, Three.js, GSAP ScrollTrigger.
 - Small, logical commits. One change each.
 - `type(scope): message`, e.g. `feat(scene): add trail`.
 - No trailers.
+- Push only after a major change, not after every commit.
 
 ## Code
 
