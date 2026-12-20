@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { school } from '../content';
 import { labelTexture } from './labels';
+import type { ModelLibrary, ModelName } from '../assets/models';
 import { cssColor, palette } from '../palette';
 
 const material = (color: number): THREE.Material =>
@@ -36,47 +37,57 @@ export function buildGate(): THREE.Group {
   return gate;
 }
 
-export function buildSchoolBuilding(): THREE.Group {
+/** Kit pieces are 2 m wide and 2.4 m tall; the school is 5 pieces wide and 3 deep. */
+const WALL_HEIGHT = 2.4;
+const FRONT_Z = 3;
+const BACK_Z = -3;
+const SIDE_X = 5;
+const VERANDAH_EDGE_Z = 4.8;
+/** A little bigger than real, so the school still reads from across the courtyard. */
+const LARGER_THAN_LIFE = 1.3;
+const FRONT: ModelName[] = [
+  'wall-window',
+  'wall-window',
+  'wall-doorway',
+  'wall-window',
+  'wall-window',
+];
+const ACROSS = [-4, -2, 0, 2, 4];
+const DEEP = [-2, 0, 2];
+const WITH_VERANDAH = [-2, 0, 2, 4];
+
+export function buildSchoolBuilding(library: ModelLibrary): THREE.Group {
   const building = new THREE.Group();
-  const walls = box(11, 3, 5, palette.wall);
-  walls.position.y = 1.5;
-  building.add(walls, buildTinRoof(), buildVerandah(), buildFlag(), ...buildFrontOpenings());
-  return building;
-}
+  const place = (name: ModelName, x: number, y: number, z: number, turned = false): void => {
+    const piece = library.copy(name);
+    piece.position.set(x, y, z);
+    piece.rotation.y = turned ? Math.PI / 2 : 0;
+    building.add(piece);
+  };
 
-function buildTinRoof(): THREE.Mesh {
-  const roof = new THREE.Mesh(
-    new THREE.CylinderGeometry(3.4, 3.4, 12, 3),
-    material(palette.tinRoof),
-  );
-  roof.rotation.z = Math.PI / 2;
-  roof.scale.set(1, 1, 0.55);
-  roof.position.y = 3.9;
-  return roof;
-}
-
-function buildVerandah(): THREE.Group {
-  const verandah = new THREE.Group();
-  const floor = box(11, 0.25, 1.8, palette.rock);
-  floor.position.set(0, 0.12, 3.4);
-  verandah.add(floor);
-  for (let x = -5; x <= 5; x += 2.5) {
-    const pillar = box(0.2, 2.8, 0.2, palette.wall);
-    pillar.position.set(x, 1.5, 4.1);
-    verandah.add(pillar);
-  }
-  return verandah;
-}
-
-function buildFrontOpenings(): THREE.Mesh[] {
-  const door = box(1.1, 2, 0.05, palette.trunk);
-  door.position.set(0, 1, 2.53);
-  const windows = [-3.6, -1.9, 1.9, 3.6].map((x) => {
-    const window = box(1, 0.9, 0.05, palette.skirt);
-    window.position.set(x, 1.7, 2.53);
-    return window;
+  FRONT.forEach((name, index) => {
+    place(name, ACROSS[index] ?? 0, 0, FRONT_Z, true);
   });
-  return [door, ...windows];
+  for (const x of ACROSS) {
+    place('wall', x, 0, BACK_Z, true);
+  }
+  for (const z of DEEP) {
+    place('wall-window', -SIDE_X, 0, z);
+    place('wall-window', SIDE_X, 0, z);
+  }
+  for (const x of ACROSS) {
+    for (const z of WITH_VERANDAH) {
+      place('floor', x, 0, z);
+      place('roof-flat', x, WALL_HEIGHT, z);
+    }
+  }
+  for (const x of [-4.5, -1.5, 1.5, 4.5]) {
+    place('column', x, 0, VERANDAH_EDGE_Z);
+  }
+
+  building.add(buildFlag());
+  building.scale.setScalar(LARGER_THAN_LIFE);
+  return building;
 }
 
 function buildFlag(): THREE.Group {
@@ -89,7 +100,7 @@ function buildFlag(): THREE.Group {
   );
   cloth.position.set(0.78, 5.5, 0);
   flag.add(pole, cloth);
-  flag.position.set(-7.5, 0, 4);
+  flag.position.set(-SIDE_X - 2.5, 0, VERANDAH_EDGE_Z + 1.5);
   return flag;
 }
 

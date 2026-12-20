@@ -16,7 +16,6 @@ export const palette = {
   backpack: 0xb5653a,
   skin: 0xc68b62,
   wall: 0xf4efe3,
-  tinRoof: 0x8d9ca8,
   flagGreen: 0x006a4e,
   flagRed: 0xf42a41,
   paper: 0xfbfaf3,

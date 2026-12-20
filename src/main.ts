@@ -41,7 +41,7 @@ async function furnishMountain(): Promise<void> {
     createPlants(scatterAlongTrail(), library),
     createSignposts(),
     createStoryTree(library),
-    createSchoolGrounds(),
+    createSchoolGrounds(library),
   );
 }
 

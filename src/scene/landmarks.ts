@@ -37,11 +37,11 @@ export function createStoryTree(library: ModelLibrary): THREE.Group {
   return storyTree;
 }
 
-export function createSchoolGrounds(): THREE.Group {
+export function createSchoolGrounds(library: ModelLibrary): THREE.Group {
   const grounds = new THREE.Group();
   const gate = buildGate();
   standBesideTrail(gate, stops.gate.distance);
-  const building = buildSchoolBuilding();
+  const building = buildSchoolBuilding(library);
   standBesideTrail(building, stops.school.distance);
   const photoLine = buildPhotoLine();
   standBesideTrail(photoLine, stops.photoLine.distance);
