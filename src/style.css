@@ -13,3 +13,77 @@ canvas {
   position: fixed;
   inset: 0;
 }
+
+.card {
+  position: fixed;
+  z-index: 1;
+  max-width: min(380px, calc(100vw - 32px));
+  padding: 16px 20px;
+  background: #fbfaf3;
+  border: 2px solid #2b2b2b;
+  border-radius: 6px 12px 8px 14px;
+  box-shadow: 4px 4px 0 #2b2b2b;
+  opacity: 0;
+  transform: translateY(12px) rotate(-1deg);
+  transition:
+    opacity 0.4s,
+    transform 0.4s;
+  pointer-events: none;
+}
+
+.card.is-visible {
+  opacity: 1;
+  transform: translateY(0) rotate(-1deg);
+}
+
+.card h1,
+.card h2 {
+  margin: 0 0 4px;
+  font-family: 'Atma', 'Hind Siliguri', sans-serif;
+  line-height: 1.15;
+}
+
+.card p {
+  margin: 0;
+  line-height: 1.5;
+}
+
+.card--title {
+  top: 9vh;
+  left: 50%;
+  max-width: min(640px, calc(100vw - 32px));
+  text-align: center;
+  translate: -50% 0;
+}
+
+.card--title h1 {
+  font-size: clamp(28px, 5vw, 50px);
+}
+
+.card--title p {
+  font:
+    600 clamp(17px, 2.4vw, 24px) 'Atma',
+    sans-serif;
+}
+
+.card--title span {
+  display: block;
+  margin-top: 12px;
+  font-weight: 600;
+}
+
+.card--story {
+  top: 16vh;
+  left: max(5vw, 16px);
+}
+
+.card--address {
+  right: max(5vw, 16px);
+  bottom: 6vh;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    transition: none;
+  }
+}

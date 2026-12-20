@@ -8,6 +8,7 @@ import { createSchoolGrounds, createSignposts, createStoryTree } from './scene/l
 import { scatterAlongTrail } from './world/scatter';
 import { cameraPose, distanceAt, walkerPose } from './walk/journey';
 import { followScroll } from './walk/scroll';
+import { mountCards } from './ui/cards';
 
 const stage = createStage(document.body);
 const girl = createGirl();
@@ -18,6 +19,7 @@ void waitForFonts().then(() => {
   stage.scene.add(createSignposts(), createStoryTree(), createSchoolGrounds());
 });
 
+const cards = mountCards(document.body);
 const scroll = followScroll(document.getElementById('scroll-track') ?? document.body);
 
 stage.onFrame(() => {
@@ -31,6 +33,8 @@ stage.onFrame(() => {
   const view = cameraPose(distance);
   stage.camera.position.copy(view.position);
   stage.camera.lookAt(view.target);
+
+  cards.showFor(distance);
 });
 
 async function waitForFonts(): Promise<void> {
