@@ -1,8 +1,13 @@
+@import '@fontsource/atma/600.css';
+@import '@fontsource/atma/700.css';
+@import '@fontsource/baloo-da-2/400.css';
+@import '@fontsource/baloo-da-2/600.css';
+
 body {
   margin: 0;
   background: #cfe8f3;
   color: #2b2b2b;
-  font-family: 'Hind Siliguri', system-ui, sans-serif;
+  font-family: 'Baloo Da 2', system-ui, sans-serif;
 }
 
 #scroll-track {
@@ -39,7 +44,7 @@ canvas {
 .card h1,
 .card h2 {
   margin: 0 0 4px;
-  font-family: 'Atma', 'Hind Siliguri', sans-serif;
+  font-family: 'Atma', 'Baloo Da 2', sans-serif;
   line-height: 1.15;
 }
 
@@ -64,6 +69,15 @@ canvas {
   font:
     600 clamp(17px, 2.4vw, 24px) 'Atma',
     sans-serif;
+}
+
+.card--title small {
+  display: block;
+  margin-top: 6px;
+  font:
+    600 16px 'Atma',
+    sans-serif;
+  color: #555;
 }
 
 .card--title span {

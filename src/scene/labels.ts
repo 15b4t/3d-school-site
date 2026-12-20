@@ -12,7 +12,7 @@ export interface LabelStyle {
 const woodSign: LabelStyle = {
   background: cssColor(palette.wood),
   ink: cssColor(palette.ink),
-  font: "700 # 'Atma', 'Hind Siliguri', sans-serif",
+  font: "700 # 'Atma', 'Baloo Da 2', sans-serif",
   width: 512,
   height: 256,
 };

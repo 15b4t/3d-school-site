@@ -40,6 +40,6 @@ stage.onFrame(() => {
 async function waitForFonts(): Promise<void> {
   await Promise.allSettled([
     document.fonts.load("700 40px 'Atma'"),
-    document.fonts.load("600 40px 'Hind Siliguri'"),
+    document.fonts.load("600 40px 'Baloo Da 2'"),
   ]);
 }
