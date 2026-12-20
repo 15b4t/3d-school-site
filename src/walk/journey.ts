@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { directionOnTrail, pointOnTrail } from '../world/trail';
 
 /** Where the walk ends: in the courtyard, facing the photo line. */
-export const JOURNEY_END_DISTANCE = 214;
+export const JOURNEY_END_DISTANCE = 212;
 /** Starts a few steps up the trail so the camera has room behind her. */
 const JOURNEY_START_DISTANCE = 6;
 
