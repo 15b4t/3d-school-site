@@ -21,3 +21,7 @@ export const palette = {
   flagRed: 0xf42a41,
   paper: 0xfbfaf3,
 } as const;
+
+export function cssColor(color: number): string {
+  return `#${color.toString(16).padStart(6, '0')}`;
+}

@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { cssColor, palette } from '../palette';
 
 export interface LabelStyle {
   background: string;
@@ -9,8 +10,8 @@ export interface LabelStyle {
 }
 
 const woodSign: LabelStyle = {
-  background: '#e2c08a',
-  ink: '#2b2b2b',
+  background: cssColor(palette.wood),
+  ink: cssColor(palette.ink),
   font: "700 # 'Atma', 'Hind Siliguri', sans-serif",
   width: 512,
   height: 256,
